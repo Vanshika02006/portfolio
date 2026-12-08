@@ -149,3 +149,85 @@ section { padding: clamp(80px, 12vw, 160px) var(--pad); }
   .scribbles .star { stroke: var(--violet); fill: var(--violet); }
 .scribbles path { stroke-dashoffset: 0; } .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== Hero v2: rebuilt from reference via REA ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero2 { --ease-pop: cubic-bezier(.34, 1.56, .64, 1); --clip-pad: .14em; --clip-rise: 130%; --clip-stagger: 60ms; --dur-pop: .6s;
+  height: 100svh; min-height: 520px; display: flex; align-items: center; justify-content: center; overflow: clip; position: relative; padding: 0; }
+.stage { --nav-h: 70px; --pad-x: var(--pad);
+  --stage-h: min(calc(100svh - 2 * var(--nav-h)), calc((100vw - 2 * var(--pad-x)) / 1.3333));
+  height: var(--stage-h); width: calc(var(--stage-h) * 1.3333); position: relative; container-type: size; }
+.hero-fig { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 84cqh; aspect-ratio: 292 / 720; z-index: 0; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease .1s;
+  filter: drop-shadow(0 18px 30px rgba(36, 11, 30, .18)); }
+.hero2.in .hero-photo { opacity: 1; }
+/* scribble loops traced from her silhouette: stepped "scratch" draw + jitter (reference timing) */
+.fig-scribs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: url(#rough); }
+.fig-scribs .loop, .fig-scribs .zig { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fig-scribs .wine { stroke: var(--red); } .fig-scribs .violet { stroke: var(--violet); } .fig-scribs .thin { opacity: .55; }
+.fig-scribs .zig { stroke: var(--red); stroke-width: 2.5; }
+.fig-scribs .star { fill: var(--violet); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fig-scribs .loop { stroke-width: 6px !important; }
+.fig-scribs .violet { stroke-width: 4.5px !important; }
+.fig-scribs .thin { stroke-width: 3px !important; }
+.hero2.in .fig-scribs .loop { animation: draw-loop 1.4s steps(var(--steps), end) calc(.55s + var(--beat)) forwards, shake .42s linear calc(.55s + var(--beat)) 3; }
+.hero2.in .fig-scribs .zig { animation: draw-loop .42s steps(6, end) var(--beat) forwards, shake .42s linear var(--beat); }
+.hero2.in .fig-scribs .star { animation: star-pop .5s cubic-bezier(.34,1.56,.64,1) var(--beat) forwards; }
+@keyframes draw-loop { to { stroke-dashoffset: 0; } }
+@keyframes star-pop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+
+/* words */
+.hw { position: absolute; z-index: 2; width: max-content; font: 400 16.6872cqw/.78 var(--display); text-transform: uppercase; color: var(--red);
+  padding-block: var(--clip-pad); margin-block: calc(var(--clip-pad) * -1); overflow: visible clip; }
+.hw__t { display: block; transform: translateY(var(--clip-rise)); transition: transform var(--dur-pop) var(--ease-pop) calc(var(--i, 0) * var(--clip-stagger)); }
+.hero2.in .hw__t { transform: none; }
+.hw--hello { right: calc(100cqw - 30.85cqw); top: 14cqh; text-align: right; }
+.hw--meet  { right: calc(100cqw - 31.6cqw); top: 63cqh; text-align: right; color: var(--violet); }
+.hw--name  { left: 68cqw; top: 76cqh; font-size: 11.8cqw; }
+.hw--slot  { left: 68.5cqw; top: 28cqh; font: 400 5.2696cqw/1 var(--mono); text-transform: none; color: var(--red); }
+.hw--slot.is-merged { font: 400 9cqw/.78 var(--display); text-transform: uppercase; color: var(--violet); }
+.hw--slot button { all: unset; cursor: text; }
+.hw--slot button:focus-visible { outline: 2px solid var(--violet); outline-offset: .1em; }
+.hw--slot input { all: unset; font: inherit; width: calc(var(--len, 1) * 1ch + .1em); caret-color: var(--red); border-bottom: 2px dashed currentColor; }
+.caret { display: inline-block; width: max(2px, .08em); height: 1.05em; margin-left: .06em; margin-right: calc(-1 * (max(2px, .08em) + .06em));
+  vertical-align: -.2em; background: var(--ink); animation: blink 1.06s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* typed byline */
+.byline { --type-at: calc(3 * var(--clip-stagger) + var(--dur-pop)); position: absolute; z-index: 2; left: 68.8cqw; top: 70cqh; max-width: 30cqw;
+  font: clamp(11px, 1.15cqw, 15px)/1.25 var(--mono); text-transform: uppercase; color: var(--ink); display: flex; flex-wrap: wrap; }
+.byline .bw { white-space: nowrap; }
+.byline .c { position: relative; visibility: hidden; }
+.hero2.in .byline .c { visibility: visible; transition: visibility 0s linear calc(var(--type-at) + var(--t)); }
+.byline .c::after { content: ''; position: absolute; right: -2px; top: -.2em; bottom: -.25em; width: 2px; background: var(--red); opacity: 0; }
+.hero2.in .byline .c::after { animation: caret-hold 60ms linear calc(var(--type-at) + var(--t)); }
+.hero2.in .byline .c[data-last]::after { animation: caret-out .9s linear calc(var(--type-at) + var(--t)); }
+@keyframes caret-hold { 0%, to { opacity: 1; } }
+@keyframes caret-out { 0%, 60% { opacity: 1; } to { opacity: 0; } }
+
+/* scribbles: stepped scratch reveal + jitter (reference: bq-scratch-x/y + bq-scratch-shake) */
+.scribs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sc { position: absolute; translate: -50% -50%; }
+.sc-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--red); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; clip-path: inset(0 100% 0 0); filter: url(#rough); }
+.sc-ink path { vector-effect: non-scaling-stroke; stroke-width: clamp(3px, .45cqw, 7px); }
+.sc:nth-child(odd) .sc-ink { stroke: var(--violet); }
+.sc-ink .fill { fill: var(--red); stroke: var(--red); }
+.sc[data-axis=y] .sc-ink { clip-path: inset(0 0 100% 0); }
+.hero2.in .sc-ink { animation: scratch .42s steps(var(--zigs), end) calc(var(--beat) + .5s) forwards, shake .42s linear calc(var(--beat) + .5s); }
+@keyframes scratch { to { clip-path: inset(0); } }
+@keyframes shake { 0%, to { translate: 0; rotate: 0deg; } 20% { translate: -1px 1px; rotate: -2deg; } 40% { translate: 1px -1px; rotate: 1.5deg; } 60% { translate: -1px; rotate: -1deg; } 80% { translate: 1px 1px; rotate: .5deg; } }
+
+@media (max-width: 720px) {
+  .stage { --stage-h: min(calc(100svh - 2 * var(--nav-h)), calc((100vw - 24px) / .75)); width: calc(var(--stage-h) * .75); }
+  .hw { font-size: 22cqw; }
+  .hw--hello { right: auto; left: 0; top: 4cqh; text-align: left; }
+  .hw--meet { right: auto; left: 0; top: 72cqh; text-align: left; }
+  .hw--name { left: auto; right: 0; top: 86cqh; font-size: 16cqw; }
+  .hw--slot { left: auto; right: 0; top: 18cqh; font-size: 6cqw; }
+  .byline { left: auto; right: 0; top: 80cqh; max-width: 60cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw__t { transform: none; transition: none; } .hero-photo { opacity: 1; }
+  .byline .c { visibility: visible; } .fig-scribs * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
