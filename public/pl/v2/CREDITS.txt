@@ -1,0 +1,18 @@
+Intro photos v2 — Unsplash License (free to use, no permission needed; attribution appreciated)
+https://unsplash.com/license
+Format: name  unsplash-id  Photographer  URL
+
+fuji       BpK3GL6qUl0   Greg (@greegorey)      https://unsplash.com/photos/BpK3GL6qUl0
+kyoto      A9o0CAgKinw   Emma Gasseau-Dryer     https://unsplash.com/photos/A9o0CAgKinw
+tokyo      aIb4wWC03cI   Ramses Cabello         https://unsplash.com/photos/aIb4wWC03cI
+vegas      G9Lf2TXJaNI   Will Greer             https://unsplash.com/photos/G9Lf2TXJaNI
+sf         71vAb1FXB6g   Joshua Sortino         https://unsplash.com/photos/71vAb1FXB6g
+nyc        QaS253EDSqg   Marcos Paulo Prado     https://unsplash.com/photos/QaS253EDSqg
+santorini  WJDR8_QxVR8   Ryan Spencer           https://unsplash.com/photos/WJDR8_QxVR8
+paris      7XYnl4MfgYE   Jungxon (@xxxon)       https://unsplash.com/photos/7XYnl4MfgYE
+extra1     84qOq203MS0   Nicolas J Leclercq     https://unsplash.com/photos/84qOq203MS0
+extra2     kHdCQQ7uYh4   Richard de Ruijter     https://unsplash.com/photos/kHdCQQ7uYh4
+extra3     1755wsQzce8   Tyler Lastovich        https://unsplash.com/photos/1755wsQzce8
+
+extra1 = wing (plane wing over pink cloud deck), extra2 = sea (pink-horizon shoreline), extra3 = haze (peach-haze sea with paddleboarder)
+Note: 'Greg (@greegorey)' and 'Jungxon (@xxxon)' are the only names those photographers list on Unsplash.
