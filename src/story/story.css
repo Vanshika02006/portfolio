@@ -226,3 +226,61 @@ html.pill-on .envelope { opacity: 0; pointer-events: none; transform: scale(.8);
   .sh-item, .sh-dev, .bw-view img { transition: opacity .2s !important; transform: none !important; }
   .st-scroll::after { animation: none; }
 }
+
+/* ---------- modes (six) */
+.ch-modes { --mc: #c2532f; }
+.ch-modes.m1 { --mc: #6b3fa0; } .ch-modes.m2 { --mc: #2f6fc0; } .ch-modes.m3 { --mc: #c2416f; } .ch-modes.m4 { --mc: #2c8a62; } .ch-modes.m5 { --mc: #a8780e; }
+.ch-modes .st-copy { max-width: min(560px, 44vw); }
+.ch-modes .st-h { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
+.ch-modes .grad { color: var(--mc); transition: color .5s; }
+.ch-modes .st-seg { display: inline-grid; width: max-content; max-width: 100%; grid-template-columns: repeat(3, auto); border-radius: 22px; margin-top: 20px; }
+.ch-modes .st-seg button { padding: 8px 14px; font-size: .84rem; }
+.ch-modes .st-seg button.on { background: var(--mc); }
+.md-body .st-p { margin-top: 16px; animation: st-fade .55s ease both; }
+.md-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.md-chips li { padding: 5px 11px; border-radius: 999px; font: 600 .76rem var(--fig); color: var(--mc); background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mc) 30%, transparent); animation: md-pop .5s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(.15s + var(--i) * 55ms); }
+@keyframes md-pop { from { opacity: 0; transform: translateY(6px) scale(.85); } }
+.md-code { margin-top: 18px; border-radius: 16px; overflow: hidden; background: #22101c; box-shadow: 0 24px 50px -24px rgba(42, 12, 34, .6), inset 0 0 0 1px rgba(255, 255, 255, .06); animation: st-fade .5s ease both; }
+.md-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: rgba(255, 255, 255, .04); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.md-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.md-bar i:first-child { background: var(--mc); }
+.md-bar span { margin-left: 8px; font: .7rem var(--mono); color: rgba(246, 233, 242, .5); }
+.md-code pre { margin: 0; padding: 14px 16px 16px; font: 500 min(.8rem, 2.3vw)/1.7 var(--mono); color: #f3e6ef; overflow: hidden; }
+.md-code code { display: block; white-space: pre; min-height: 1.7em; }
+.md-code code span { display: inline-block; vertical-align: top; overflow: hidden; width: 0; animation: md-type calc(var(--n) * 24ms) steps(var(--n)) forwards; animation-delay: var(--t); }
+.md-code code:first-child span { color: color-mix(in srgb, var(--mc) 55%, #fff); }
+.md-code code:last-child::after { content: ''; display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -.15em; background: var(--mc); animation: md-caret 1s steps(1) infinite; }
+@keyframes md-type { to { width: calc(var(--n) * 1ch); } }
+@keyframes md-caret { 50% { opacity: 0; } }
+
+/* ---------- journey: the whole path as a list, the current stone opens */
+.ch-journey .st-h { font-size: clamp(2.2rem, 4vw, 3.8rem); }
+.jr-list { list-style: none; position: relative; margin-top: 22px; padding-left: 4px; max-width: 470px; }
+.jr-list::before { content: ''; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 1.5px; background: rgba(77, 16, 48, .14); }
+.jr-list::after { content: ''; position: absolute; left: 11px; top: 14px; width: 1.5px; height: calc((100% - 28px) * var(--j) / 7); background: #a8418f; transition: height .7s cubic-bezier(.2, .8, .2, 1); }
+.jr-list > li { position: relative; }
+.jr-list button { display: grid; grid-template-columns: 16px 112px 1fr; align-items: baseline; gap: 12px; width: 100%; border: 0; background: none; padding: 6px 0; cursor: pointer; text-align: left; font: inherit; color: rgba(42, 12, 34, .42); transition: color .35s; }
+.jr-list button:hover { color: rgba(42, 12, 34, .75); }
+.jr-dot { position: relative; z-index: 1; width: 15px; height: 15px; align-self: center; border-radius: 50%; background: #f5ecf0; box-shadow: inset 0 0 0 1.5px rgba(77, 16, 48, .28); transition: background .4s, box-shadow .4s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.jr-list .done .jr-dot { background: #d79bbb; box-shadow: none; }
+.jr-list .on .jr-dot { background: #7d1d4a; box-shadow: 0 0 0 6px rgba(168, 65, 143, .16), 0 0 18px 2px rgba(168, 65, 143, .45); transform: scale(1.12); animation: jr-beat 2.4s ease-in-out infinite; }
+@keyframes jr-beat { 50% { box-shadow: 0 0 0 10px rgba(168, 65, 143, .08), 0 0 26px 4px rgba(168, 65, 143, .35); } }
+.jr-when { font: .66rem var(--mono); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+.jr-list b { font: 700 1rem/1.25 var(--fig); letter-spacing: -.01em; }
+.jr-list .done button { color: rgba(42, 12, 34, .6); }
+.jr-list .on button { color: #2a0c22; }
+.jr-list .on .jr-when { color: #a8418f; }
+.jr-list .on b { font-size: 1.18rem; }
+.jr-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2, .8, .2, 1); }
+.jr-body > div { overflow: hidden; padding-left: 140px; }
+.jr-list .on .jr-body { grid-template-rows: 1fr; }
+.jr-body p { margin: 2px 0 10px; font: 500 .95rem/1.5 var(--fig); color: rgba(42, 12, 34, .7); max-width: 40ch; }
+.jr-note { font: 700 1.35rem 'Caveat', cursive !important; color: #6b3fa0 !important; transform: rotate(-3deg); margin-top: -4px !important; }
+
+/* ---------- in numbers */
+.ch-numbers .st-copy { max-width: min(400px, 30vw); }
+.nm-grid { position: absolute; right: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(760px, 56vw); }
+.nm { padding: 20px 18px 18px; border-radius: 20px; background: rgba(255, 255, 255, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 40px -28px rgba(42, 12, 34, .5), inset 0 0 0 1px rgba(255, 255, 255, .7), inset 0 0 0 2px rgba(77, 16, 48, .05); }
+.nm b { display: block; font: 400 clamp(2.4rem, 4vw, 3.6rem)/1 'Anton', Impact, sans-serif; color: #7d1d4a; font-variant-numeric: tabular-nums; }
+.nm:nth-child(even) b { color: #6b3fa0; }
+.nm > span { display: block; margin-top: 10px; font: 600 .86rem/1.35 var(--fig); color: rgba(42, 12, 34, .66); }
