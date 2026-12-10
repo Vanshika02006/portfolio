@@ -174,3 +174,55 @@ a.sh-browser:hover { transform: rotate(0) translateY(-6px) scale(1.01); box-shad
 .st-quick a { display: inline-block; padding: 7px 14px; border-radius: 999px; font: 600 .82rem var(--fig); color: var(--wine); text-decoration: none; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px rgba(77, 16, 48, .14); transition: background .2s, color .2s, transform .3s; }
 .st-quick a:hover { background: var(--wine); color: #fff; transform: translateY(-2px); }
 .st-foot { position: absolute; bottom: 4vh; left: 0; right: 0; font: .66rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: rgba(42, 12, 34, .45); }
+
+/* floating pill nav (appears after the hero) */
+.pill { position: fixed; top: 16px; left: 50%; z-index: 55; display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 18px; border-radius: 999px; background: rgba(252, 246, 250, .72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 10px 40px -18px rgba(42, 12, 34, .45), inset 0 0 0 1px rgba(77, 16, 48, .1);
+  transform: translate(-50%, -140%); opacity: 0; transition: transform .6s cubic-bezier(.2, 1.2, .3, 1), opacity .4s; font: 600 .86rem var(--fig); }
+.pill.show { transform: translate(-50%, 0); opacity: 1; }
+.pill .logo { font-size: 1.6rem; margin-right: 10px; transform: rotate(-4deg); }
+.pill button { white-space: nowrap; border: 0; background: none; padding: 9px 13px; border-radius: 999px; color: rgba(42, 12, 34, .7); font: inherit; cursor: pointer; transition: background .2s, color .2s; }
+.pill button:hover { background: rgba(77, 16, 48, .07); color: #2a0c22; }
+.pill button.on { color: var(--red); }
+.pill .hire { color: #fbf3f8; margin-left: 6px; padding: 9px 18px; }
+.pill .hire:hover { background-color: #6a1742; color: #fff; }
+html.pill-on .nav { opacity: 0; pointer-events: none; }
+html.pill-on .envelope { opacity: 0; pointer-events: none; transform: scale(.8); }
+.envelope { transition: opacity .4s, transform .4s; }
+.nav { transition: opacity .4s; }
+
+@media (max-width: 760px) {
+  .ch { padding: 0 20px; }
+  .ch-left { align-items: flex-start; padding-top: 12vh; }
+  .st-copy { max-width: 100%; }
+  .st-h { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+  .st-list { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .st-list li { grid-template-columns: 1.8em 1fr; }
+  .st-list small { display: none; }
+  .st-phone { width: 46vw; right: 50%; top: auto; bottom: 4vh; transform: translateX(50%) rotate(2deg); border-radius: 30px; padding: 7px; }
+  .scr, .lock { border-radius: 24px; padding-top: 40px; font-size: .56rem; }
+  .st-phone .notch { top: 12px; height: 16px; }
+  .ch-feature .st-p.st-sub, .ch-feature .st-stack { display: none; }
+  .st-dots { right: auto; left: 20px; bottom: 6vh; }
+  .st-big { bottom: 6vh; right: 20px; }
+  .st-legend { top: auto; bottom: 6vh; transform: none; right: 20px; gap: 6px; }
+  .pill { gap: 0; padding-left: 12px; font-size: .78rem; }
+  .pill button:not(.hire) { padding: 8px 8px; }
+  .pill .pill-x { display: none; }
+}
+@media (max-width: 760px) {
+  .ch-show { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 11vh 20px 0; gap: 18px; }
+  .sh-item .st-h { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+  .sh-item .st-sub, .sh-chips { display: none; }
+  .sh-item .st-row { margin-top: 14px; }
+  .sh-stage { height: 38vh; }
+  .sh-index { top: auto; bottom: 3vh; right: 50%; transform: translateX(50%); display: flex; gap: 6px; padding: 0; }
+  .sh-index button { font-size: 0; padding: 0; width: 8px; height: 8px; border-radius: 8px; background: rgba(77, 16, 48, .25); transition: width .35s, background .35s; }
+  .sh-index button span { display: none; }
+  .sh-index button.on { width: 22px; background: var(--wine); transform: none; }
+  .sh-track { display: none; }
+  .st-quick { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-item, .sh-dev, .bw-view img { transition: opacity .2s !important; transform: none !important; }
+  .st-scroll::after { animation: none; }
+}
