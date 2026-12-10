@@ -441,3 +441,54 @@ html.pill-on .envelope { opacity: 0; pointer-events: none; transform: scale(.8);
   .md-code code span { animation-duration: 1ms; }
   .jr-list .on .jr-dot, .gm-title span, .gm-sparks i, .pill.at-hire .hire { animation: none; }
 }
+
+/* ---------- headings: every chapter reveals its title its own way (no repeated fade, no glint) */
+.st-copy .st-h, .gm-head .st-h, .ch-cta .st-h { position: relative; display: inline-block; }
+.ch .st-h > span { display: inline-block; }
+/* line-up: each line slides in from the left */
+.ch-lineup.is-in .st-h > span { animation: hd-slide .9s cubic-bezier(.2, .8, .2, 1) both; }
+.ch-lineup.is-in .st-h > span:last-of-type { animation-delay: .12s; }
+@keyframes hd-slide { from { opacity: 0; transform: translateX(-.7em); } }
+/* nothing's a toy: grows from small, like the crystal */
+.ch-grow.is-in .st-h { transform-origin: 0 80%; animation: hd-grow 1.1s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes hd-grow { from { opacity: 0; transform: scale(.55); } }
+/* six modes: letters pull together */
+.ch-modes.is-in .st-h > span { animation: hd-track 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hd-track { from { opacity: 0; letter-spacing: .32em; } }
+/* journey: lines hop in, one step after another */
+.ch-journey.is-in .st-h > span { animation: hd-step .75s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ch-journey.is-in .st-h > span:last-of-type { animation-delay: .22s; }
+@keyframes hd-step { from { opacity: 0; transform: translateY(.55em); } }
+/* numbers: flips down like a split-flap board; the counters flip up */
+.ch-numbers .st-copy { perspective: 600px; }
+.ch-numbers.is-in .st-h { transform-origin: 50% 0; animation: hd-flip .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hd-flip { from { opacity: 0; transform: rotateX(-85deg); } }
+.ch-numbers .nm-grid { perspective: 900px; }
+.ch.is-in .nm { transform-origin: 50% 100%; animation: nm-up .8s cubic-bezier(.2, .8, .2, 1) calc(.1s + var(--i) * 80ms) both; }
+@keyframes nm-up { from { opacity: 0; transform: rotateX(70deg); } }
+/* book: the title is written in from left to right */
+.ch-tools.is-in .gm-head .st-h { animation: hd-write 1.4s cubic-bezier(.45, 0, .2, 1) both; }
+@keyframes hd-write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+/* showcase: each project's title lifts out of a mask when it comes up */
+.ch-show.is-in .sh-item.on .st-h > span { animation: hd-lift .8s cubic-bezier(.2, .8, .2, 1) .1s both; }
+.ch-show.is-in .sh-item.on .st-h > span:last-of-type { animation-delay: .2s; }
+@keyframes hd-lift { from { transform: translateY(.6em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-10% -5% -15% -5%); } }
+/* rules: materialise out of a soft blur */
+.ch-values.is-in .st-h { animation: st-mat 1.25s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes st-mat { from { opacity: 0; filter: blur(14px); transform: translateY(.16em); } 60% { filter: blur(0); } }
+/* certified: drops in like a notification */
+.ch-lock.is-in .st-h > span { animation: hd-notif .7s cubic-bezier(.3, 1.4, .5, 1) both; }
+.ch-lock.is-in .st-h > span:last-of-type { animation-delay: .35s; }
+@keyframes hd-notif { from { opacity: 0; transform: translateY(-.7em) scale(.96); } }
+/* passport: stamped on */
+.ch-travel.is-in .st-h { animation: hd-stamp .55s cubic-bezier(.5, 0, .3, 1.3) both; }
+@keyframes hd-stamp { from { opacity: 0; transform: scale(1.6) rotate(-7deg); } 70% { opacity: 1; } }
+/* hello: lines unfold upright from a lean */
+.ch-cta.is-in .st-h > span { transform-origin: 0 100%; animation: hd-skew 1s cubic-bezier(.2, .8, .2, 1) .1s both; }
+.ch-cta.is-in .st-h { animation: hd-skew-a 1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hd-skew { from { opacity: 0; transform: skewY(9deg) translateY(.4em); } }
+@keyframes hd-skew-a { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ch.is-in .st-h, .ch.is-in .st-h > span, .sh-item.on .st-h > span, .ch.is-in .nm { animation: none !important; } }
+.st-lantern { position: absolute; left: 0; top: 0; width: 600px; height: 600px; pointer-events: none; opacity: 0; border-radius: 50%; mix-blend-mode: soft-light; transition: opacity .8s;
+  background: radial-gradient(circle, rgba(255, 246, 252, .9) 0%, rgba(255, 236, 248, .35) 32%, transparent 62%); will-change: transform; }
+@media (hover: none), (pointer: coarse) { .st-lantern { display: none; } }
