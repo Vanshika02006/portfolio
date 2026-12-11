@@ -41,3 +41,24 @@ npm run preview    # serve the production build locally
 ```
 
 Add `?preloader` to the URL to force the intro film to play, or `?perf` to log frame times to the console.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `src/data.js` | All the content: projects, experience, skills, certificates and links. Edit this to change text. |
+| `src/App.jsx` | Wires everything together: intro film, first page, story, smooth scrolling and sound |
+| `src/Hero.jsx`, `src/Scribbles.jsx`, `src/outline.js` | The first page, its brush strokes and the silhouette they follow |
+| `src/InkField.jsx` | The WebGL paper background |
+| `src/Preloader.jsx` | The intro film |
+| `src/story/` | The scroll story: chapters (`Story.jsx`), timing (`timeline.js`), 3D scene (`world.js`) and styles (`story.css`) |
+| `src/sound.js` | Sound effects |
+| `src/perf.js` | Frame-time probe, only active with `?perf` |
+| `src/asset.js` | Resolves files in `public/` against the deploy base path |
+| `public/` | Photos, project screenshots, paper textures, fonts and the résumé PDF |
+
+## Deploying
+
+Every push to `main` builds the site and publishes it to GitHub Pages, using the workflow in `.github/workflows/deploy.yml`. In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
+
+The site is served from `/portfolio/`, and `vite.config.js` sets that base path for builds. To host it somewhere else at the root of a domain, change `base` in `vite.config.js` to `'/'`.
