@@ -1,7 +1,9 @@
 /* ---------- story: geodehabits-style pinned 3D world (wine / violet / lilac / cream) */
-.story { position: relative; padding: 0; margin-top: -100vh; --fig: 'Figtree', 'Geist', system-ui, sans-serif; --wine: #4d1030; }
-.st-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #2a0c22; }
-.st-clip { position: absolute; inset: 0; visibility: hidden; background: #0e080d; }
+.story { position: relative; padding: 0; margin-top: -100vh; pointer-events: none; /* overlaps the hero; .st-clip re-enables clicks */ --fig: 'Figtree', 'Geist', system-ui, sans-serif; --wine: #4d1030; }
+.st-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #2a0c22;
+  /* the story overlaps the hero (margin-top: -100vh); let clicks fall through to the hero until the scene is visible */
+  pointer-events: none; }
+.st-clip { position: absolute; inset: 0; visibility: hidden; background: #0e080d; pointer-events: auto; }
 /* the hero's torn paper edge, with its shadow falling on the night scene */
 .st-tear { position: absolute; left: 0; top: 0; width: 100%; height: 80px; pointer-events: none; visibility: hidden; overflow: visible; will-change: transform;
   filter: drop-shadow(0 10px 14px rgba(10, 3, 7, .6)) drop-shadow(0 2px 2px rgba(10, 3, 7, .35)); }
