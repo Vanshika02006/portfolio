@@ -1,0 +1,13 @@
+{
+  "name": "Vanshika Munjal",
+  "short_name": "Vanshika",
+  "description": "Portfolio of Vanshika Munjal, full-stack developer.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4efe9",
+  "theme_color": "#7d1d4a",
+  "icons": [
+    { "src": "/favicon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

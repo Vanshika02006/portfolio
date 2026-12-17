@@ -455,7 +455,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
 .pl-frame.is-accent .pl-word { color: #0e0509; }
 .pl-word { font: 400 min(38vw, 62vh)/.78 var(--display); color: #c23a78; letter-spacing: -.02em; white-space: nowrap; text-transform: uppercase; }
 .pl-word.is-full { font-size: min(52vw, 90vh); color: #f7e6ef; }
-.pl-cut { position: absolute; inset: 0; background: url(/pl-photo.jpg) no-repeat; }
+.pl-cut { position: absolute; inset: 0; background-repeat: no-repeat; } /* each frame sets its own background-image (Preloader.jsx) */
 .pl-cut::after { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .9; background-position: var(--gx) var(--gy);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .pl-bar { position: absolute; left: 0; right: 0; height: 50.5%; background: #0e0509; z-index: 5; transform: scaleY(0); }
