@@ -58,7 +58,7 @@ export default function Hero({ name = 'Vanshika', ready = true }) {
           <Scribbles live={live} />
         </div>
 
-        <h1 className="sr-only">Hello {first || 'there'}, meet {name}</h1>
+        <h1 className="sr-only">Hello {first || 'there'}, meet {name === 'Vanshika' ? 'Vanshika Munjal' : name}</h1>
         <div className="hw hw--hello" style={{ '--i': 0 }} aria-hidden="true"><span className="hw__t">Hello</span></div>
 
         <div className={`hw hw--slot ${first ? 'is-merged' : ''}`} style={{ '--i': 1 }}>
